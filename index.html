@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوابة المراجعة المتقدمة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--f1:'Tajawal',sans-serif;--r:32px;--t:all .6s ease;--s:0 8px 24px rgba(0,0,0,.15);}
+[data-theme=light]{--bg:linear-gradient(135deg,#f0f4ff,#d9e2ff);--c:#fff;--txt:#0f172a;--acc:#4f46e5;--bor:rgba(0,0,0,.1);}
+[data-theme=dark]{--bg:linear-gradient(135deg,#0a0a1a,#1a1a2e);--c:rgba(15,15,35,.96);--txt:#f8fafc;--acc:#8b5cf6;--bor:rgba(255,255,255,.1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--f1);background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.8;transition:var(--t);}
+#bg{position:fixed;inset:0;z-index:-1;opacity:.7;}
+header,footer{text-align:center;padding:3rem 1rem;}
+.logo{font-size:2.5rem;font-weight:900;display:flex;align-items:center;justify-content:center;gap:1rem;}
+.logo i{font-size:3rem;background:linear-gradient(135deg,var(--acc),#6366f1);-webkit-background-clip:text;color:transparent;}
+h1{font-size:3rem;margin:1rem 0;background:linear-gradient(135deg,var(--acc),#6366f1);-webkit-background-clip:text;color:transparent;}
+.theme-btn{position:fixed;top:1rem;left:1rem;width:50px;height:50px;border-radius:50%;background:var(--c);border:2px solid var(--bor);display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;transition:var(--t);box-shadow:var(--s);}
+.theme-btn:hover{transform:scale(1.2) rotate(180deg);border-color:var(--acc);}
+.notice{background:var(--c);backdrop-filter:blur(12px);padding:1rem 2rem;border-radius:var(--r);margin:2rem auto;max-width:90%;box-shadow:var(--s);border:2px solid var(--bor);position:relative;}
+.grid{max-width:1400px;margin:auto;padding:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.card{position:relative;background:var(--c);backdrop-filter:blur(12px);border-radius:var(--r);padding:2.5rem 1.5rem;text-align:center;cursor:pointer;overflow:hidden;transition:var(--t);box-shadow:var(--s);border:2px solid transparent;height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.card:hover{transform:translateY(-12px) translateZ(30px);box-shadow:0 20px 40px rgba(0,0,0,.25);border-color:var(--acc);}
+.orb{width:90px;height:90px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:#fff;margin-bottom:1rem;box-shadow:0 12px 24px rgba(0,0,0,.25),inset 0 6px 12px rgba(255,255,255,.35);transition:var(--t);}
+.card:hover .orb{transform:scale(1.15) rotate(360deg);}
+.title{font-size:1.4rem;font-weight:700;transition:var(--t);}
+.card:hover .title{background:linear-gradient(135deg,var(--acc),#6366f1);-webkit-background-clip:text;color:transparent;}
+#toast{position:fixed;bottom:2rem;right:2rem;background:var(--c);padding:1rem 1.5rem;border-radius:12px;box-shadow:var(--s);display:flex;gap:.8rem;align-items:center;opacity:0;transform:translateX(120%);transition:var(--t);}
+#toast.show{opacity:1;transform:translateX(0);}
+
+/* ====== SUPPORT SECTION - خارق ====== */
+.support-box{
+  background:linear-gradient(135deg, #e1306c, #fd1d1d, #f56040);
+  color:#fff;
+  padding:2rem;
+  margin:3rem auto;
+  max-width:90%;
+  border-radius:28px;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(225,48,108,.3), 0 0 60px rgba(253,29,29,.2);
+  position:relative;
+  overflow:hidden;
+  animation:supportPulse 3s ease-in-out infinite;
+}
+.support-box::before{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(45deg, transparent, rgba(255,255,255,.15), transparent);
+  transform:translateX(-100%); animation:shine 2.5s infinite;
+}
+.support-box h3{
+  font-size:1.8rem; margin-bottom:.8rem; font-weight:900;
+  text-shadow:0 2px 8px rgba(0,0,0,.3);
+}
+.support-box p{
+  font-size:1.1rem; margin-bottom:1rem; opacity:.95;
+}
+.support-btn{
+  display:inline-flex; align-items:center; gap:.8rem;
+  background:#fff; color:#e1306c; padding:.9rem 1.8rem;
+  border-radius:50px; font-weight:700; font-size:1.1rem;
+  text-decoration:none; box-shadow:0 8px 20px rgba(0,0,0,.2);
+  transition:var(--t); animation:floatBtn 2s ease-in-out infinite;
+}
+.support-btn:hover{
+  transform:translateY(-5px) scale(1.05); box-shadow:0 15px 30px rgba(0,0,0,.3);
+  background:#f8f9fa; color:#c13584;
+}
+.support-btn i{
+  font-size:1.6rem; animation:igBounce 1.5s infinite;
+}
+@keyframes supportPulse{0%,100%{box-shadow:0 20px 50px rgba(225,48,108,.3),0 0 60px rgba(253,29,29,.2);}
+  50%{box-shadow:0 25px 60px rgba(225,48,108,.4),0 0 80px rgba(253,29,29,.3);}}
+@keyframes shine{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+@keyframes floatBtn{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes igBounce{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+
+footer{border-top:2px solid var(--bor);margin-top:2rem;padding:1.5rem;color:var(--txt);font-size:.9rem;}
+footer strong{color:var(--acc);}
+@media(max-width:768px){.grid{grid-template-columns:1fr;padding:1rem;}.support-box h3{font-size:1.5rem;}.support-btn{font-size:1rem;}}
+</style>
+</head>
+<body data-theme="light">
+
+<canvas id="bg"></canvas>
+<button class="theme-btn" onclick="toggle()" aria-label="تبديل الثيم"><i class="fas fa-sun"></i></button>
+
+<header>
+  <div class="logo"><i class="fas fa-graduation-cap"></i><span>بوابة المراجعة</span></div>
+  <h1>ملفات المراجعة</h1>
+  <p>روابط Google Drive رسمية – محدثة نوفمبر 2025</p>
+</header>
+
+<div class="notice">
+  <i class="fas fa-check-circle"></i> جميع الروابط تعمل! تأكد من إعدادات المشاركة إذا طُلب تسجيل الدخول.
+</div>
+
+<div class="grid">
+  <a href="https://drive.google.com/drive/folders/1c4M8-KO3nlfXQpUP1OH1r06QTT3sKcnT?usp=drive_link" target="_blank" class="card" onclick="toast()">
+    <div class="orb" style="background:linear-gradient(135deg,#ef4444,#f97316)"><i class="fas fa-clipboard-list"></i></div>
+    <div class="title">اختبارات وفروض</div>
+  </a>
+  <a href="https://drive.google.com/drive/folders/1tLu0szIITFfyR5PKPRWDgpgudsYVQf8f?usp=drive_link" target="_blank" class="card" onclick="toast()">
+    <div class="orb" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa)"><i class="fas fa-globe"></i></div>
+    <div class="title">تاريخ وجغرافيا</div>
+  </a>
+  <a href="https://drive.google.com/drive/folders/1h17a3knJEm7tCtge6hKsEJUSLjjL9_Yn?usp=drive_link" target="_blank" class="card" onclick="toast()">
+    <div class="orb" style="background:linear-gradient(135deg,#10b981,#34d399)"><i class="fas fa-square-root-alt"></i></div>
+    <div class="title">رياضيات</div>
+  </a>
+  <a href="https://drive.google.com/drive/folders/1ZR_c-30rYN_OJMkQALbBSikj5Ha4X_Pk?usp=drive_link" target="_blank" class="card" onclick="toast()">
+    <div class="orb" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)"><i class="fas fa-book-open"></i></div>
+    <div class="title">شريعة</div>
+  </a>
+  <a href="https://drive.google.com/drive/folders/1I8pHfNKXnKGHSinpfcBW6d15EBH1t_Y5?usp=drive_link" target="_blank" class="card" onclick="toast()">
+    <div class="orb" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)"><i class="fas fa-flask"></i></div>
+    <div class="title">علوم</div>
+  </a>
+  <a href="https://drive.google.com/drive/folders/1L75LG5nmNI2Ymktq3N2fqo2CAkTof9ZA?usp=drive_link" target="_blank" class="card" onclick="toast()">
+    <div class="orb" style="background:linear-gradient(135deg,#ec4899,#f472b6)"><i class="fas fa-brain"></i></div>
+    <div class="title">فلسفة</div>
+  </a>
+  <a href="https://drive.google.com/drive/folders/1WJ1PaXDzYSltJ-NrKQ1qCwiJww-val7C?usp=drive_link" target="_blank" class="card" onclick="toast()">
+    <div class="orb" style="background:linear-gradient(135deg,#6366f1,#818cf8)"><i class="fas fa-language"></i></div>
+    <div class="title">لغة إنجليزية</div>
+  </a>
+  <a href="https://drive.google.com/drive/folders/19AivMFVhb1OQ-nh0VtlcgUdJXBkfXzgQ?usp=drive_link" target="_blank" class="card" onclick="toast()">
+    <div class="orb" style="background:linear-gradient(135deg,#14b8a6,#2dd4bf)"><i class="fas fa-pen-fancy"></i></div>
+    <div class="title">لغة عربية</div>
+  </a>
+  <a href="https://drive.google.com/drive/folders/1tQj-slGIMVtKZunffDMyurGJTkr5zMsN?usp=drive_link" target="_blank" class="card" onclick="toast()">
+    <div class="orb" style="background:linear-gradient(135deg,#f97316,#fb923c)"><i class="fas fa-euro-sign"></i></div>
+    <div class="title">لغة فرنسية</div>
+  </a>
+  <a href="https://drive.google.com/drive/folders/1SjNXx1mCJu0thDcpO-6IIMc1s40pEeIi?usp=drive_link" target="_blank" class="card" onclick="toast()">
+    <div class="orb" style="background:linear-gradient(135deg,#7c3aed,#9f7aea)"><i class="fas fa-award"></i></div>
+    <div class="title">مواضيع البكالوريا – رياضيات</div>
+  </a>
+</div>
+
+<!-- ====== SUPPORT BOX - خارق ====== -->
+<div class="support-box">
+  <h3>واجهتك مشكلة؟</h3>
+  <p>راسلني فورًا وسأساعدك في أقل من دقيقة!</p>
+  <a href="https://www.instagram.com/abdallah.yasser.01/" target="_blank" class="support-btn">
+    <i class="fab fa-instagram"></i> @abdallah.yasser.01
+  </a>
+</div>
+
+<div id="toast"><i class="fas fa-external-link-alt"></i> جاري فتح المجلد…</div>
+
+<footer>
+  <p><strong>جميع الحقوق محفوظة © 2025 بوابة المراجعة المتقدمة</strong></p>
+  <p>تم التحديث في: نوفمبر 2025</p>
+</footer>
+
+<script>
+/* BG Animation */
+const c=document.getElementById('bg'),x=c.getContext('2d'),cols=[['#4f46e5','#6366f1'],['#8b5cf6','#a78bfa'],['#10b981','#34d399'],['#f59e0b','#fbbf24']];
+let i=0,t=0;function rs(){c.width=innerWidth;c.height=innerHeight;}rs();addEventListener('resize',rs);
+function draw(){t+=.0003;const p=(Math.sin(t)+1)/2,ca=lerp(cols[i][0],cols[i][1],p),cb=lerp(cols[i][1],cols[i][2]||cols[i][1],p);
+  const g=x.createLinearGradient(0,0,c.width,c.height);g.addColorStop(0,ca);g.addColorStop(1,cb);x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+  requestAnimationFrame(draw);}draw();
+setInterval(()=>{i=(i+1)%cols.length;},30000);
+function lerp(a,b,f){const ah=parseInt(a.slice(1),16),bh=parseInt(b.slice(1),16),
+  ar=ah>>16,ag=(ah>>8)&255,ab=ah&255,br=bh>>16,bg=(bh>>8)&255,bb=bh&255;
+  return '#'+((1<<24)+((ar+f*(br-ar))<<16)+((ag+f*(bg-ag))<<8)+(ab+f*(bb-ab))|0).toString(16).slice(1);}
+
+/* Theme Toggle */
+function toggle(){
+  const cur=document.body.dataset.theme==='light'?'dark':'light';
+  document.body.dataset.theme=cur;
+  document.querySelector('.theme-btn i').className=cur==='light'?'fas fa-sun':'fas fa-moon';
+  localStorage.setItem('theme',cur);
+}
+const saved=localStorage.getItem('theme')||'light';
+document.body.dataset.theme=saved;
+document.querySelector('.theme-btn i').className=saved==='light'?'fas fa-sun':'fas fa-moon';
+
+/* Toast */
+function toast(){
+  const t=document.getElementById('toast');t.classList.add('show');
+  setTimeout(()=>{t.classList.remove('show');},3000);
+}
+
+/* 3D Tilt */
+document.querySelectorAll('.card').forEach(card=>{
+  card.onmousemove=e=>{
+    const r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,cx=r.width/2,cy=r.height/2;
+    card.style.transform=`translateY(-12px) translateZ(30px) rotateX(${(cy-y)/8}deg) rotateY(${(cx-x)/8}deg)`;
+  };
+  card.onmouseleave=()=>{card.style.transform='';};
+});
+</script>
+</body>
+</html>
